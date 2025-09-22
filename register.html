@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Register - NextStep Advisor{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Start Your Career Journey</h2>
+                    <p>Create your account and discover your perfect career path</p>
+                </div>
+
+                <form method="POST" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="first_name" name="first_name" 
+                                       placeholder="First name"
+                                       value="{{ request.form.first_name if request.form.first_name }}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last_name">Last Name</label>
+                            <div class="input-group">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="last_name" name="last_name" 
+                                       placeholder="Last name"
+                                       value="{{ request.form.last_name if request.form.last_name }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <div class="input-group">
+                            <i class="fas fa-at"></i>
+                            <input type="text" id="username" name="username" required 
+                                   placeholder="Choose a unique username (min 3 characters)"
+                                   value="{{ request.form.username if request.form.username }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" required 
+                                   placeholder="Enter your email address"
+                                   value="{{ request.form.email if request.form.email }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <div class="input-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="phone" name="phone" 
+                                   placeholder="Your phone number (optional)"
+                                   value="{{ request.form.phone if request.form.phone }}">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" name="password" required 
+                                   placeholder="Create a secure password (min 6 characters)">
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" required>
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-rocket"></i>
+                        Create My Account
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="{{ url_for('login') }}">Sign in here</a></p>
+                </div>
+            </div>
+
+            <div class="auth-benefits">
+                <h3>Join NextStep Advisor</h3>
+                <div class="stats-preview">
+                    <div class="stat-preview">
+                        <div class="stat-number">15K+</div>
+                        <div class="stat-label">Success Stories</div>
+                    </div>
+                    <div class="stat-preview">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                    <div class="stat-preview">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Career Paths</div>
+                    </div>
+                </div>
+                <div class="benefit-highlights">
+                    <p><i class="fas fa-check"></i> Free career assessment</p>
+                    <p><i class="fas fa-check"></i> AI-powered recommendations</p>
+                    <p><i class="fas fa-check"></i> Resume optimization</p>
+                    <p><i class="fas fa-check"></i> Industry insights</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

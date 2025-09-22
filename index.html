@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Find Your Perfect Career Path</h1>
+                <p class="hero-subtitle">
+                    Choosing the right career path can be overwhelming, and creating a standout resume takes time and expertise. 
+                    NextStep Advisor makes this journey easier, smarter, and more personalized with AI-powered recommendations.
+                </p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i class="fas fa-brain"></i>
+                        <span>AI-Powered Analysis</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Personalized Recommendations</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Resume Optimization</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    {% if not session.user_id %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket"></i>
+                        Start Your Journey
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Go to Dashboard
+                    </a>
+                    <a href="{{ url_for('assessment') }}" class="btn btn-outline btn-lg">
+                        <i class="fas fa-clipboard-list"></i>
+                        Take Assessment
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">15K+</span>
+                        <span class="stat-label">Career Paths Analyzed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">User Satisfaction</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Success Stories</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2>How NextStep Advisor Works</h2>
+            <p>Our comprehensive platform guides you through every step of your career journey</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h3>Smart Career Assessment</h3>
+                <p>Complete our intelligent assessment that analyzes your skills, interests, personality, and career goals to create your unique profile.</p>
+                <ul class="feature-list">
+                    <li>Personality analysis</li>
+                    <li>Skills evaluation</li>
+                    <li>Interest mapping</li>
+                    <li>Goal alignment</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered Recommendations</h3>
+                <p>Get personalized career suggestions based on advanced algorithms and up-to-date job market insights.</p>
+                <ul class="feature-list">
+                    <li>Machine learning analysis</li>
+                    <li>Market trend data</li>
+                    <li>Salary insights</li>
+                    <li>Growth projections</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Resume Analyzer</h3>
+                <p>Upload your resume for instant analysis, ATS optimization, and improvement suggestions.</p>
+                <ul class="feature-list">
+                    <li>ATS compatibility check</li>
+                    <li>Content analysis</li>
+                    <li>Format optimization</li>
+                    <li>Industry alignment</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your career development journey with detailed analytics and milestone achievements.</p>
+                <ul class="feature-list">
+                    <li>Goal tracking</li>
+                    <li>Skill development</li>
+                    <li>Achievement metrics</li>
+                    <li>Progress insights</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="process">
+    <div class="container">
+        <div class="section-header">
+            <h2>Your Journey to Career Success</h2>
+            <p>Simple steps to discover and achieve your ideal career path</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Create Your Profile</h3>
+                    <p>Sign up and complete your professional profile with your background, skills, and career aspirations.</p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Take Smart Assessment</h3>
+                    <p>Complete our comprehensive assessment to identify your strengths, interests, and ideal career matches.</p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Get AI Recommendations</h3>
+                    <p>Receive personalized career suggestions with detailed insights, salary data, and growth potential.</p>
+                </div>
+            </div>
+
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Optimize Your Resume</h3>
+                    <p>Upload your resume for professional analysis and receive actionable improvement suggestions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose NextStep Advisor?</h2>
+            <p>Join thousands of professionals who have transformed their careers</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <i class="fas fa-check-circle"></i>
+                <h4>Data-Driven Insights</h4>
+                <p>Our recommendations are based on real job market data and industry trends.</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fas fa-check-circle"></i>
+                <h4>Personalized Experience</h4>
+                <p>Every recommendation is tailored specifically to your unique profile and goals.</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fas fa-check-circle"></i>
+                <h4>Expert-Validated</h4>
+                <p>Our career guidance is validated by industry experts and career counselors.</p>
+            </div>
+            <div class="benefit-item">
+                <i class="fas fa-check-circle"></i>
+                <h4>Continuous Updates</h4>
+                <p>Our platform evolves with the job market to provide current and relevant advice.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Take Your Next Step?</h2>
+            <p>Join thousands of professionals who have discovered their perfect career path</p>
+            {% if not session.user_id %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-arrow-right"></i>
+                Start Your Career Journey
+            </a>
+            {% else %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-tachometer-alt"></i>
+                Continue Your Journey
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

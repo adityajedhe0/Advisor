@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - NextStep Advisor{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <!-- Welcome Header -->
+        <div class="dashboard-header">
+            <div class="welcome-content">
+                <h1>Welcome back, {{ user.first_name or user.username }}!</h1>
+                <p>Track your career development progress and explore new opportunities</p>
+            </div>
+            <div class="progress-circle">
+                <div class="progress-ring">
+                    <div class="progress-fill" data-progress="{{ progress }}"></div>
+                    <div class="progress-text">{{ progress }}%</div>
+                </div>
+                <span>Profile Complete</span>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ "Complete" if assessment else "Pending" }}</div>
+                    <div class="stat-label">Career Assessment</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ resume.ats_score if resume else 0 }}%</div>
+                    <div class="stat-label">Resume ATS Score</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ recommendations_count }}</div>
+                    <div class="stat-label">Career Matches</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="action-grid">
+            <div class="action-card {% if assessment %}completed{% endif %}">
+                <div class="card-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Career Assessment</h3>
+                    {% if assessment %}
+                        <p class="status completed">✅ Completed on {{ assessment.completed_at.strftime('%B %d, %Y') if assessment.completed_at else 'Recently' }}</p>
+                        <p>Your assessment revealed insights about your ideal career path.</p>
+                        <div class="card-actions">
+                            <a href="{{ url_for('recommendations') }}" class="btn btn-primary">View Results</a>
+                            <a href="{{ url_for('assessment') }}" class="btn btn-outline">Retake</a>
+                        </div>
+                    {% else %}
+                        <p class="status pending">📋 Ready to discover your perfect career match?</p>
+                        <p>Complete our comprehensive assessment to get personalized recommendations.</p>
+                        <div class="card-actions">
+                            <a href="{{ url_for('assessment') }}" class="btn btn-primary">Start Assessment</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="action-card {% if resume %}completed{% endif %}">
+                <div class="card-icon">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Resume Analysis</h3>
+                    {% if resume %}
+                        <p class="status completed">✅ Analyzed on {{ resume.upload_date.strftime('%B %d, %Y') if resume.upload_date else 'Recently' }}</p>
+                        <p>ATS Score: <strong>{{ resume.ats_score }}%</strong> - {{ "Excellent" if resume.ats_score >= 80 else "Good" if resume.ats_score >= 60 else "Needs Improvement" }}</p>
+                        <div class="card-actions">
+                            <a href="{{ url_for('resume_results') }}" class="btn btn-primary">View Analysis</a>
+                            <a href="{{ url_for('resume_upload') }}" class="btn btn-outline">Upload New</a>
+                        </div>
+                    {% else %}
+                        <p class="status pending">📄 Get professional resume feedback</p>
+                        <p>Upload your resume for ATS optimization and improvement suggestions.</p>
+                        <div class="card-actions">
+                            <a href="{{ url_for('resume_upload') }}" class="btn btn-primary">Upload Resume</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="action-card {% if recommendations_count > 0 %}completed{% endif %}">
+                <div class="card-icon">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Career Recommendations</h3>
+                    {% if recommendations_count > 0 %}
+                        <p class="status completed">✅ {{ recommendations_count }} personalized recommendations available</p>
+                        <p>Discover careers that match your skills, interests, and goals.</p>
+                        <div class="card-actions">
+                            <a href="{{ url_for('recommendations') }}" class="btn btn-primary">Explore Careers</a>
+                        </div>
+                    {% else %}
+                        <p class="status pending">🎯 Waiting for assessment completion</p>
+                        <p>Complete your assessment to unlock personalized career recommendations.</p>
+                        <div class="card-actions">
+                            {% if not assessment %}
+                            <a href="{{ url_for('assessment') }}" class="btn btn-primary">Take Assessment</a>
+                            {% else %}
+                            <span class="text-muted">Processing recommendations...</span>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="action-card">
+                <div class="card-icon">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Profile Settings</h3>
+                    <p class="status">🔧 Keep your information up to date</p>
+                    <p>Update your professional background, skills, and career preferences.</p>
+                    <div class="card-actions">
+                        <a href="{{ url_for('profile') }}" class="btn btn-primary">Manage Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Timeline -->
+        <div class="recent-activity">
+            <h2>Your Career Journey</h2>
+            <div class="timeline">
+                {% if recommendations_count > 0 %}
+                <div class="timeline-item">
+                    <div class="timeline-icon success">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Career Recommendations Generated</h4>
+                        <p>{{ recommendations_count }} personalized career matches found based on your assessment</p>
+                        <span class="timeline-date">Recently</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if assessment %}
+                <div class="timeline-item">
+                    <div class="timeline-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Assessment Completed</h4>
+                        <p>Successfully completed comprehensive career assessment</p>
+                        <span class="timeline-date">{{ assessment.completed_at.strftime('%B %d, %Y') if assessment.completed_at else 'Recently' }}</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if resume %}
+                <div class="timeline-item">
+                    <div class="timeline-icon success">
+                        <i class="fas fa-file-check"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Resume Analyzed</h4>
+                        <p>Resume received ATS score of {{ resume.ats_score }}% with personalized feedback</p>
+                        <span class="timeline-date">{{ resume.upload_date.strftime('%B %d, %Y') if resume.upload_date else 'Recently' }}</span>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="timeline-item">
+                    <div class="timeline-icon primary">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Welcome to NextStep Advisor!</h4>
+                        <p>Account created and career journey began</p>
+                        <span class="timeline-date">{{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'Recently' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="next-steps">
+            <h2>Recommended Next Steps</h2>
+            <div class="steps-grid">
+                {% if not assessment %}
+                <div class="step-card priority">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h4>Take Career Assessment</h4>
+                    <p>Complete our comprehensive assessment to discover your ideal career matches</p>
+                    <a href="{{ url_for('assessment') }}" class="btn btn-sm btn-primary">Start Now</a>
+                </div>
+                {% endif %}
+
+                {% if not resume %}
+                <div class="step-card">
+                    <i class="fas fa-upload"></i>
+                    <h4>Upload Resume</h4>
+                    <p>Get professional feedback and ATS optimization suggestions</p>
+                    <a href="{{ url_for('resume_upload') }}" class="btn btn-sm btn-outline">Upload Resume</a>
+                </div>
+                {% endif %}
+
+                {% if assessment and recommendations_count > 0 %}
+                <div class="step-card">
+                    <i class="fas fa-search"></i>
+                    <h4>Explore Careers</h4>
+                    <p>Research your recommended career paths and growth opportunities</p>
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-sm btn-outline">View Careers</a>
+                </div>
+                {% endif %}
+
+                <div class="step-card">
+                    <i class="fas fa-user-edit"></i>
+                    <h4>Complete Profile</h4>
+                    <p>Add more details to improve your recommendations accuracy</p>
+                    <a href="{{ url_for('profile') }}" class="btn btn-sm btn-outline">Update Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

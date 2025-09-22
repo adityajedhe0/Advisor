@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}Career Recommendations - NextStep Advisor{% endblock %}
+
+{% block content %}
+<section class="recommendations-section">
+    <div class="container">
+        <!-- Recommendations Header -->
+        <div class="recommendations-header">
+            <h1><i class="fas fa-compass"></i> Your Personalized Career Recommendations</h1>
+            <p>Based on your comprehensive assessment, here are the career paths that best match your skills, interests, personality, and goals.</p>
+        </div>
+
+        {% if recommendations %}
+        <!-- Recommendations Grid -->
+        <div class="recommendations-grid">
+            {% for rec in recommendations %}
+            <div class="recommendation-card">
+                <div class="card-header">
+                    <div class="career-info">
+                        <h3>{{ rec.career_title }}</h3>
+                        <div class="career-tags">
+                            <span class="growth-tag">{{ rec.growth_outlook }}</span>
+                            <span class="salary-tag">{{ rec.salary_range }}</span>
+                        </div>
+                    </div>
+                    <div class="match-score">
+                        <div class="score-circle">
+                            <span class="score-value">{{ "%.0f"|format(rec.match_score) }}%</span>
+                        </div>
+                        <span class="match-label">Match</span>
+                    </div>
+                </div>
+
+                <div class="card-content">
+                    <p class="career-description">{{ rec.career_description }}</p>
+
+                    <div class="career-details">
+                        <div class="detail-section">
+                            <h4><i class="fas fa-dollar-sign"></i> Earning Potential</h4>
+                            <p>{{ rec.salary_range }} annually</p>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4><i class="fas fa-chart-line"></i> Job Market</h4>
+                            <p>{{ rec.growth_outlook }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Required Skills -->
+                    {% if rec.required_skills %}
+                    <div class="skills-section">
+                        <h4><i class="fas fa-cogs"></i> Key Skills Required</h4>
+                        <div class="skills-tags">
+                            {% for skill in rec.required_skills %}
+                            <span class="skill-tag">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Match Reasons -->
+                    {% if rec.reasons %}
+                    <div class="match-reasons">
+                        <h4><i class="fas fa-lightbulb"></i> Why This Matches You</h4>
+                        <ul class="reasons-list">
+                            {% for reason in rec.reasons %}
+                            <li><i class="fas fa-check"></i> {{ reason }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <!-- Training & Certifications -->
+                    {% if rec.training %}
+                    <div class="training-section">
+                        <h4><i class="fas fa-graduation-cap"></i> Recommended Training</h4>
+                        <ul class="training-list">
+                            {% for item in rec.training %}
+                            <li><i class="fas fa-book"></i> {{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn btn-outline btn-sm learn-more-btn" data-career="{{ rec.career_title }}">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </button>
+                    <button class="btn btn-primary btn-sm save-btn" data-career="{{ rec.career_title }}">
+                        <i class="fas fa-bookmark"></i>
+                        Save Career
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Career Action Plan -->
+        <div class="action-plan-section">
+            <h2>Your Career Action Plan</h2>
+            <div class="action-steps">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Research & Explore</h3>
+                        <p>Dive deeper into your recommended careers. Research industry trends, day-to-day responsibilities, and growth opportunities.</p>
+                        <ul>
+                            <li>Read industry publications and blogs</li>
+                            <li>Join professional communities and forums</li>
+                            <li>Follow industry leaders on LinkedIn</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Skill Development</h3>
+                        <p>Identify skill gaps and create a learning plan. Focus on the most in-demand skills for your target careers.</p>
+                        <ul>
+                            <li>Take online courses and certifications</li>
+                            <li>Practice through personal projects</li>
+                            <li>Attend workshops and webinars</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Network & Connect</h3>
+                        <p>Build relationships with professionals in your target fields. Networking opens doors to opportunities and insights.</p>
+                        <ul>
+                            <li>Attend industry events and meetups</li>
+                            <li>Conduct informational interviews</li>
+                            <li>Engage with professionals on social media</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Optimize Applications</h3>
+                        <p>Update your resume and create targeted applications that highlight relevant skills and experience.</p>
+                        <ul>
+                            <li>Tailor your resume for each application</li>
+                            <li>Write compelling cover letters</li>
+                            <li>Build a professional portfolio</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Industry Insights -->
+        <div class="insights-section">
+            <h2>Market Insights</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Growing Fields</h4>
+                    <p>Technology, healthcare, and renewable energy are experiencing the highest growth rates.</p>
+                </div>
+                <div class="insight-card">
+                    <i class="fas fa-robot"></i>
+                    <h4>Automation Impact</h4>
+                    <p>Focus on roles requiring creativity, critical thinking, and human interaction for future-proofing.</p>
+                </div>
+                <div class="insight-card">
+                    <i class="fas fa-home"></i>
+                    <h4>Remote Work</h4>
+                    <p>Many careers now offer flexible work arrangements and remote opportunities.</p>
+                </div>
+                <div class="insight-card">
+                    <i class="fas fa-book"></i>
+                    <h4>Continuous Learning</h4>
+                    <p>Upskilling and reskilling are essential for staying competitive in today's job market.</p>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- No Recommendations State -->
+        <div class="no-recommendations">
+            <div class="empty-state">
+                <i class="fas fa-compass"></i>
+                <h2>No Career Recommendations Yet</h2>
+                <p>Complete your career assessment to receive personalized career recommendations based on your unique profile.</p>
+                <a href="{{ url_for('assessment') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-clipboard-list"></i>
+                    Take Career Assessment
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if recommendations %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Learn More functionality
+    document.querySelectorAll('.learn-more-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const career = this.dataset.career;
+            showCareerModal(career);
+        });
+    });
+
+    // Save Career functionality
+    document.querySelectorAll('.save-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const career = this.dataset.career;
+            saveCareer(career, this);
+        });
+    });
+
+    function showCareerModal(career) {
+        // In a real app, this would show detailed career information
+        const message = `More detailed information about ${career} including:
+
+• Day-to-day responsibilities
+• Career progression paths  
+• Industry trends and outlook
+• Networking opportunities
+• Relevant certifications
+• Salary negotiation tips
+
+This feature will be available in the next update!`;
+
+        alert(message);
+    }
+
+    function saveCareer(career, button) {
+        // Update button appearance
+        button.innerHTML = '<i class="fas fa-check"></i> Saved';
+        button.classList.add('saved');
+        button.disabled = true;
+        button.style.backgroundColor = '#10b981';
+        button.style.borderColor = '#10b981';
+
+        // Save to localStorage for demo purposes
+        let savedCareers = JSON.parse(localStorage.getItem('savedCareers') || '[]');
+        if (!savedCareers.includes(career)) {
+            savedCareers.push(career);
+            localStorage.setItem('savedCareers', JSON.stringify(savedCareers));
+        }
+
+        // Show success message
+        showNotification(`${career} has been saved to your favorites!`, 'success');
+    }
+
+    function showNotification(message, type) {
+        const notification = document.createElement('div');
+        notification.className = `alert alert-${type}`;
+        notification.style.position = 'fixed';
+        notification.style.top = '20px';
+        notification.style.right = '20px';
+        notification.style.zIndex = '9999';
+        notification.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+            ${message}
+        `;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.remove();
+            }
+        }, 4000);
+    }
+
+    // Load saved careers on page load
+    const savedCareers = JSON.parse(localStorage.getItem('savedCareers') || '[]');
+    document.querySelectorAll('.save-btn').forEach(btn => {
+        if (savedCareers.includes(btn.dataset.career)) {
+            btn.innerHTML = '<i class="fas fa-check"></i> Saved';
+            btn.classList.add('saved');
+            btn.disabled = true;
+            btn.style.backgroundColor = '#10b981';
+            btn.style.borderColor = '#10b981';
+        }
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

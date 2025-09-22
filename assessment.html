@@ -1,0 +1,347 @@
+{% extends "base.html" %}
+
+{% block title %}Career Assessment - NextStep Advisor{% endblock %}
+
+{% block content %}
+<section class="assessment-section">
+    <div class="container">
+        <!-- Assessment Header -->
+        <div class="assessment-header">
+            <div class="header-content">
+                <h1><i class="fas fa-clipboard-list"></i> Career Assessment</h1>
+                <p>Answer these questions honestly to receive personalized career recommendations based on your unique profile.</p>
+            </div>
+            <div class="progress-indicator">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%;"></div>
+                </div>
+                <span class="progress-text">0% Complete</span>
+            </div>
+        </div>
+
+        <form method="POST" class="assessment-form" id="assessmentForm">
+            <!-- Personality Section -->
+            <div class="assessment-section-card">
+                <div class="section-header">
+                    <h2><i class="fas fa-user"></i> Personality & Work Style</h2>
+                    <p>Rate how well each statement describes you (1 = Not at all, 5 = Very much)</p>
+                </div>
+
+                <div class="questions-grid">
+                    <div class="question-card">
+                        <h4>I enjoy collaborating with teams and working closely with others</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="personality_1" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>I love solving complex problems and finding innovative solutions</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="personality_2" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>I am naturally creative and enjoy expressing original ideas</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="personality_3" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>I feel comfortable taking on leadership roles and guiding others</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="personality_4" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>I prefer structured environments with clear processes and guidelines</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="personality_5" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="assessment-section-card">
+                <div class="section-header">
+                    <h2><i class="fas fa-cogs"></i> Skills & Abilities</h2>
+                    <p>Rate your current proficiency in each area (1 = Beginner, 5 = Expert)</p>
+                </div>
+
+                <div class="questions-grid">
+                    <div class="question-card">
+                        <h4>Technical skills (programming, software, tools, systems)</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="skills_1" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Communication and presentation skills</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="skills_2" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Analytical thinking and data interpretation</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="skills_3" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Creative and design abilities</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="skills_4" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Project management and organization</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="skills_5" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interests Section -->
+            <div class="assessment-section-card">
+                <div class="section-header">
+                    <h2><i class="fas fa-heart"></i> Interests & Preferences</h2>
+                    <p>Rate your interest level in each area (1 = Not interested, 5 = Very interested)</p>
+                </div>
+
+                <div class="questions-grid">
+                    <div class="question-card">
+                        <h4>Working with technology, software, and digital systems</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="interests_1" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Analyzing data, numbers, and finding patterns or trends</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="interests_2" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Creative work like design, writing, or artistic expression</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="interests_3" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Business strategy, entrepreneurship, and market analysis</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="interests_4" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Helping others and making a positive social impact</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="interests_5" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Goals Section -->
+            <div class="assessment-section-card">
+                <div class="section-header">
+                    <h2><i class="fas fa-target"></i> Career Goals & Priorities</h2>
+                    <p>Rate the importance of each factor in your ideal career (1 = Not important, 5 = Very important)</p>
+                </div>
+
+                <div class="questions-grid">
+                    <div class="question-card">
+                        <h4>High earning potential and competitive salary</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="goals_1" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Job security and stable employment opportunities</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="goals_2" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <h4>Work-life balance and flexible schedule options</h4>
+                        <div class="rating-scale">
+                            {% for i in range(1, 6) %}
+                            <label class="rating-option">
+                                <input type="radio" name="goals_3" value="{{ i }}" required>
+                                <span class="rating-circle">{{ i }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Section -->
+            <div class="assessment-submit">
+                <div class="submit-content">
+                    <h3>Ready to Discover Your Perfect Career?</h3>
+                    <p>Our AI will analyze your responses and generate personalized career recommendations tailored to your unique profile.</p>
+                    <button type="submit" class="btn btn-primary btn-lg" disabled id="submitBtn">
+                        <i class="fas fa-brain"></i>
+                        Generate My Career Recommendations
+                    </button>
+                    <p class="submit-note">This analysis will take a few moments to complete.</p>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('assessmentForm');
+    const progressBar = document.querySelector('.progress-fill');
+    const progressText = document.querySelector('.progress-text');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function updateProgress() {
+        const totalQuestions = 18; // Total number of questions
+        const answeredQuestions = form.querySelectorAll('input[type="radio"]:checked').length;
+
+        const percentage = Math.round((answeredQuestions / totalQuestions) * 100);
+        progressBar.style.width = percentage + '%';
+        progressText.textContent = percentage + '% Complete';
+
+        // Enable submit button when all questions are answered
+        submitBtn.disabled = percentage < 100;
+        if (percentage === 100) {
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+        }
+    }
+
+    // Add event listeners to all radio buttons
+    const radioButtons = form.querySelectorAll('input[type="radio"]');
+    radioButtons.forEach(radio => {
+        radio.addEventListener('change', function() {
+            updateProgress();
+
+            // Add visual feedback
+            const circle = this.nextElementSibling;
+            circle.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                circle.style.transform = 'scale(1)';
+            }, 200);
+        });
+    });
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        if (submitBtn.disabled) {
+            e.preventDefault();
+            return;
+        }
+
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing Your Profile...';
+        submitBtn.disabled = true;
+    });
+
+    updateProgress(); // Initial call
+});
+</script>
+{% endblock %}

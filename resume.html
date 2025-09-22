@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Analysis - NextStep Advisor{% endblock %}
+
+{% block content %}
+<section class="resume-section">
+    <div class="container">
+        <!-- Resume Header -->
+        <div class="resume-header">
+            <h1><i class="fas fa-file-alt"></i> Resume Analyzer</h1>
+            <p>Upload your resume for professional analysis, ATS optimization, and personalized improvement recommendations</p>
+        </div>
+
+        <!-- Upload Section -->
+        <div class="upload-container">
+            <div class="upload-card">
+                <h2>Upload Your Resume</h2>
+                <form method="POST" enctype="multipart/form-data" class="upload-form" id="resumeForm">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Drag and drop your resume here</h3>
+                            <p>or click to browse files</p>
+                            <input type="file" name="resume_file" id="resumeFile" accept=".pdf,.doc,.docx,.txt" required>
+                        </div>
+                    </div>
+
+                    <div class="file-requirements">
+                        <div class="requirement-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Supported formats:</strong> PDF, DOC, DOCX, TXT</span>
+                        </div>
+                        <div class="requirement-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Maximum size:</strong> 16MB</span>
+                        </div>
+                        <div class="requirement-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Processing time:</strong> 30-60 seconds</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg" id="analyzeBtn" disabled>
+                        <i class="fas fa-search"></i>
+                        Analyze My Resume
+                    </button>
+                </form>
+            </div>
+
+            <div class="analysis-preview">
+                <h3>What We Analyze</h3>
+                <div class="analysis-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>ATS Compatibility</h4>
+                            <p>Check if your resume passes Applicant Tracking Systems used by 98% of Fortune 500 companies</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-spell-check"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Content Quality</h4>
+                            <p>Review formatting, keywords, professional presentation, and industry alignment</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Improvement Suggestions</h4>
+                            <p>Get specific, actionable recommendations to enhance your resume's effectiveness</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-target"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Industry Matching</h4>
+                            <p>Ensure your resume aligns with standards and expectations in your target industry</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Previous Resumes -->
+        {% if resumes %}
+        <div class="resume-history">
+            <h2>Your Resume History</h2>
+            <div class="resumes-grid">
+                {% for resume in resumes %}
+                <div class="resume-card">
+                    <div class="resume-info">
+                        <div class="resume-icon">
+                            <i class="fas fa-file-{{ 'pdf' if resume.original_filename.endswith('.pdf') else 'word' }}"></i>
+                        </div>
+                        <div class="resume-details">
+                            <h4>{{ resume.original_filename }}</h4>
+                            <p class="upload-date">Uploaded: {{ resume.upload_date.strftime('%B %d, %Y at %I:%M %p') if resume.upload_date else 'Recently' }}</p>
+                            <div class="file-stats">
+                                <span>Size: {{ "%.1f"|format(resume.file_size / 1024) }} KB</span>
+                                <span>•</span>
+                                <span>{{ resume.original_filename.split('.')[-1].upper() }} format</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="resume-score">
+                        <div class="score-circle {% if resume.ats_score >= 80 %}excellent{% elif resume.ats_score >= 60 %}good{% else %}needs-improvement{% endif %}">
+                            <span class="score-number">{{ resume.ats_score }}</span>
+                            <span class="score-label">ATS Score</span>
+                        </div>
+                    </div>
+                    <div class="resume-actions">
+                        <a href="{{ url_for('resume_results') }}" class="btn btn-outline btn-sm">
+                            <i class="fas fa-eye"></i>
+                            View Analysis
+                        </a>
+                        <a href="{{ url_for('uploaded_file', filename=resume.filename) }}" class="btn btn-outline btn-sm" download>
+                            <i class="fas fa-download"></i>
+                            Download
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <h2>Resume Optimization Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>Use Keywords</h4>
+                    <p>Include relevant keywords from job descriptions to improve ATS compatibility.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Quantify Achievements</h4>
+                    <p>Use numbers and percentages to demonstrate your impact and accomplishments.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-align-left"></i>
+                    <h4>Clean Formatting</h4>
+                    <p>Use consistent formatting with clear section headers and readable fonts.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h4>Tailor Content</h4>
+                    <p>Customize your resume for each application to match specific job requirements.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('resumeFile');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const form = document.getElementById('resumeForm');
+
+    // Click to upload
+    uploadArea.addEventListener('click', function(e) {
+        if (!e.target.closest('input')) {
+            fileInput.click();
+        }
+    });
+
+    // Drag and drop functionality
+    uploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.classList.add('drag-over');
+    });
+
+    uploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.classList.remove('drag-over');
+    });
+
+    uploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.classList.remove('drag-over');
+
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            handleFileSelect(files[0]);
+            // Set the file input's files
+            const dt = new DataTransfer();
+            dt.items.add(files[0]);
+            fileInput.files = dt.files;
+        }
+    });
+
+    // File input change
+    fileInput.addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+            handleFileSelect(e.target.files[0]);
+        }
+    });
+
+    function handleFileSelect(file) {
+        const uploadContent = uploadArea.querySelector('.upload-content');
+        const allowedExtensions = ['pdf', 'doc', 'docx', 'txt'];
+        const fileExtension = file.name.split('.').pop().toLowerCase();
+
+        // Validate file type
+        if (!allowedExtensions.includes(fileExtension)) {
+            showMessage('Please select a PDF, DOC, DOCX, or TXT file.', 'error');
+            return;
+        }
+
+        // Validate file size (16MB limit)
+        if (file.size > 16 * 1024 * 1024) {
+            showMessage('File size must be less than 16MB.', 'error');
+            return;
+        }
+
+        // Update UI
+        uploadContent.innerHTML = `
+            <i class="fas fa-file-check"></i>
+            <h3>${file.name}</h3>
+            <p>Size: ${formatFileSize(file.size)}</p>
+            <p class="file-type">${getFileTypeDescription(file)}</p>
+            <div class="file-preview">
+                <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                <span style="color: #10b981;">Ready to analyze</span>
+            </div>
+        `;
+
+        uploadArea.classList.add('file-selected');
+        analyzeBtn.disabled = false;
+        analyzeBtn.style.opacity = '1';
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function getFileTypeDescription(file) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        const typeMap = {
+            'pdf': 'PDF Document',
+            'doc': 'Word Document',
+            'docx': 'Word Document', 
+            'txt': 'Text File'
+        };
+        return typeMap[ext] || 'Document';
+    }
+
+    function showMessage(message, type) {
+        const messageEl = document.createElement('div');
+        messageEl.className = `alert alert-${type}`;
+        messageEl.style.position = 'fixed';
+        messageEl.style.top = '20px';
+        messageEl.style.right = '20px';
+        messageEl.style.zIndex = '9999';
+        messageEl.innerHTML = `
+            <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            ${message}
+        `;
+
+        document.body.appendChild(messageEl);
+
+        setTimeout(() => {
+            if (messageEl.parentNode) {
+                messageEl.remove();
+            }
+        }, 5000);
+    }
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        if (!fileInput.files.length) {
+            e.preventDefault();
+            showMessage('Please select a file to upload.', 'error');
+            return;
+        }
+
+        analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing Resume...';
+        analyzeBtn.disabled = true;
+    });
+});
+</script>
+{% endblock %}
